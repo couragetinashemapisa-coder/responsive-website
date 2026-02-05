@@ -1,0 +1,484 @@
+// ============================================
+// SASS/SCSS Variables
+// ============================================
+$primary-color: #007bff;
+$secondary-color: #6c757d;
+$success-color: #28a745;
+$danger-color: #dc3545;
+$light-bg: #f8f9fa;
+$dark-bg: #212529;
+$text-dark: #333;
+$text-light: #666;
+$border-radius: 8px;
+$transition-speed: 0.3s;
+$box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+// ============================================
+// SASS Mixins
+// ============================================
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin card-shadow {
+    box-shadow: $box-shadow;
+    transition: all $transition-speed ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    }
+}
+
+@mixin button-hover {
+    transition: all $transition-speed ease;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+
+@mixin responsive-text($desktop, $tablet, $mobile) {
+    font-size: $desktop;
+
+    @media (max-width: 768px) {
+        font-size: $tablet;
+    }
+
+    @media (max-width: 576px) {
+        font-size: $mobile;
+    }
+}
+
+@mixin section-padding {
+    padding: 60px 0;
+
+    @media (max-width: 768px) {
+        padding: 40px 0;
+    }
+}
+
+// ============================================
+// Global Styles
+// ============================================
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: $text-dark;
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+// ============================================
+// Navigation Bar
+// ============================================
+.navbar {
+    &.navbar-dark {
+        background-color: $dark-bg !important;
+    }
+
+    .navbar-brand {
+        font-size: 1.8rem;
+        transition: color $transition-speed ease;
+
+        &:hover {
+            color: $primary-color !important;
+        }
+    }
+
+    .nav-link {
+        margin-left: 1rem;
+        font-weight: 500;
+        transition: color $transition-speed ease;
+
+        &:hover {
+            color: $primary-color !important;
+        }
+
+        &.active {
+            color: $primary-color !important;
+        }
+    }
+}
+
+// ============================================
+// Hero Section
+// ============================================
+.hero-section {
+    @include section-padding;
+    background: linear-gradient(135deg, $primary-color 0%, #0056b3 100%);
+    min-height: 600px;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+        animation: float 20s linear infinite;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    h1 {
+        @include responsive-text(3.5rem, 2.5rem, 1.8rem);
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .lead {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        color: rgba(255, 255, 255, 0.95);
+    }
+
+    .btn {
+        @include button-hover;
+        padding: 12px 40px;
+        font-weight: 600;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(25px, 25px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+// ============================================
+// Section Titles
+// ============================================
+.section-title {
+    @include responsive-text(2.5rem, 2rem, 1.5rem);
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, $primary-color, $primary-color);
+        border-radius: 2px;
+    }
+}
+
+// ============================================
+// About Section
+// ============================================
+#about {
+    @include section-padding;
+    background-color: #fff;
+}
+
+.profile-img {
+    border-radius: $border-radius;
+    @include card-shadow;
+    max-width: 400px;
+}
+
+// ============================================
+// Projects Section
+// ============================================
+#projects {
+    @include section-padding;
+    background-color: $light-bg;
+}
+
+.project-card {
+    @include card-shadow;
+    border: none;
+    border-radius: $border-radius;
+    overflow: hidden;
+
+    .card-img-top {
+        height: 200px;
+        object-fit: cover;
+        transition: transform $transition-speed ease;
+    }
+
+    &:hover .card-img-top {
+        transform: scale(1.05);
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .card-title {
+        font-weight: 700;
+        color: $text-dark;
+        margin-bottom: 0.75rem;
+    }
+
+    .card-text {
+        color: $text-light;
+        font-size: 0.95rem;
+    }
+
+    .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+
+        .badge {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            font-weight: 500;
+        }
+    }
+
+    .card-footer {
+        border-top: 1px solid #e9ecef;
+        padding: 1rem 1.5rem;
+
+        .btn {
+            @include button-hover;
+        }
+    }
+}
+
+// ============================================
+// Skills Section
+// ============================================
+#skills {
+    @include section-padding;
+    background-color: #fff;
+}
+
+.skill-card {
+    background: linear-gradient(135deg, $light-bg 0%, #e9ecef 100%);
+    border-radius: $border-radius;
+    @include card-shadow;
+    transition: all $transition-speed ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        background: linear-gradient(135deg, #e9ecef 0%, $light-bg 100%);
+    }
+
+    h5 {
+        font-weight: 700;
+        color: $primary-color;
+        margin-bottom: 1.5rem;
+    }
+
+    ul li {
+        margin-bottom: 0.8rem;
+    }
+}
+
+.skill-badge {
+    display: inline-block;
+    background-color: $primary-color;
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0.3rem;
+    transition: all $transition-speed ease;
+
+    &:hover {
+        background-color: darken($primary-color, 10%);
+        transform: scale(1.1);
+    }
+}
+
+// ============================================
+// Contact Section
+// ============================================
+#contact {
+    @include section-padding;
+    background-color: $light-bg;
+}
+
+.contact-form {
+    .form-control {
+        border-radius: $border-radius;
+        border: 1px solid #ddd;
+        padding: 0.75rem;
+        font-size: 1rem;
+        transition: all $transition-speed ease;
+
+        &:focus {
+            border-color: $primary-color;
+            box-shadow: 0 0 0 0.2rem rgba($primary-color, 0.25);
+        }
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: $text-dark;
+        margin-bottom: 0.5rem;
+    }
+}
+
+.btn {
+    &.btn-primary {
+        background-color: $primary-color;
+        border-color: $primary-color;
+
+        &:hover {
+            background-color: darken($primary-color, 10%);
+            border-color: darken($primary-color, 10%);
+        }
+    }
+
+    &.btn-outline-primary {
+        color: $primary-color;
+        border-color: $primary-color;
+
+        &:hover {
+            background-color: $primary-color;
+            border-color: $primary-color;
+            color: white;
+        }
+    }
+}
+
+.contact-form .btn {
+    @include button-hover;
+}
+
+// ============================================
+// Contact Info
+// ============================================
+.contact-form + .row {
+    h6 {
+        font-weight: 700;
+        color: $text-dark;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        color: $text-light;
+
+        a {
+            color: $primary-color;
+            text-decoration: none;
+            transition: color $transition-speed ease;
+
+            &:hover {
+                color: darken($primary-color, 10%);
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+// ============================================
+// Footer
+// ============================================
+footer {
+    background-color: $dark-bg;
+    color: white;
+    text-align: center;
+    margin-top: 3rem;
+
+    p {
+        margin: 0;
+        font-weight: 500;
+    }
+
+    .social-links {
+        a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color $transition-speed ease;
+
+            &:hover {
+                color: $primary-color;
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+// ============================================
+// Responsive Design
+// ============================================
+@media (max-width: 768px) {
+    .navbar-collapse {
+        margin-top: 1rem;
+
+        .nav-link {
+            margin-left: 0;
+            padding: 0.5rem 0;
+        }
+    }
+
+    .hero-section {
+        min-height: 400px;
+    }
+
+    .project-card {
+        margin-bottom: 1.5rem;
+    }
+
+    #about .row {
+        text-align: center;
+    }
+
+    .profile-img {
+        max-width: 250px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+
+    .hero-section {
+        min-height: 300px;
+        @include flex-center;
+    }
+
+    .skill-card {
+        margin-bottom: 1.5rem;
+    }
+
+    .contact-form .btn {
+        width: 100%;
+    }
+}
